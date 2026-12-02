@@ -1,0 +1,110 @@
+// alejandronoris@MacBook-Pro-de-Alejandro Marketing AI Agent - Version C % npm run demo
+
+//> marketing-ai-agent@1.0.0 demo
+// > node test/demo.js
+
+=== CASE 1: Supplied Campaign Data ===
+{
+  "status": "success",
+  "statusCode": 200,
+  "timestamp": "2026-12-02T15:46:18.605Z",
+  "data": {
+    "campaigns": [
+      {
+        "campaign": "Google ADS",
+        "cost": 500,
+        "leads": 25,
+        "costPerLead": 20,
+        "status": "ok"
+      },
+      {
+        "campaign": "Facebook ADS",
+        "cost": 300,
+        "leads": 30,
+        "costPerLead": 10,
+        "status": "ok"
+      },
+      {
+        "campaign": "Instagram ADS",
+        "cost": 200,
+        "leads": 10,
+        "costPerLead": 20,
+        "status": "ok"
+      },
+      {
+        "campaign": "LinkedIn ADS",
+        "cost": 400,
+        "leads": 8,
+        "costPerLead": 50,
+        "status": "ok"
+      }
+    ],
+    "summary": {
+      "totalCampaigns": 4,
+      "totalCost": 1400,
+      "totalLeads": 73,
+      "overallCostPerLead": 19.18
+    },
+    "aiRecommendation": "Top Performer: Facebook ADS achieved the lowest CPL at $10.00 compared to the overall average of $19.18. Consider scaling its budget. Underperformer: LinkedIn ADS has the highest CPL at $50.00. Review ad creative, targeting, or reallocate budget toward Facebook ADS."
+  }
+}
+
+=== CASE 2: Zero Leads Edge Case (No Division by Zero) ===
+{
+  "status": "success",
+  "statusCode": 200,
+  "timestamp": "2026-12-02T15:46:18.728Z",
+  "data": {
+    "campaigns": [
+      {
+        "campaign": "Google ADS",
+        "cost": 500,
+        "leads": 25,
+        "costPerLead": 20,
+        "status": "ok"
+      },
+      {
+        "campaign": "TikTok ADS",
+        "cost": 250,
+        "leads": 0,
+        "costPerLead": null,
+        "status": "warning_zero_leads"
+      }
+    ],
+    "summary": {
+      "totalCampaigns": 2,
+      "totalCost": 750,
+      "totalLeads": 25,
+      "overallCostPerLead": 30
+    },
+    "aiRecommendation": "Top Performer: Google ADS achieved the lowest CPL at $20.00 compared to the overall average of $30.00. Consider scaling its budget. Alert: TikTok ADS recorded 0 leads. Inspect conversion tracking or pause temporarily."
+  }
+}
+
+=== CASE 3: Invalid Inputs ===
+{
+  "status": "error",
+  "statusCode": 422,
+  "error": "One or more campaign entries contain invalid data.",
+  "validationErrors": [
+    {
+      "index": 0,
+      "input": {
+        "campaign": "Google ADS",
+        "cost": -100,
+        "leads": 25
+      },
+      "reason": "Campaign requires a non-empty string name, a non-negative number for cost, and a non-negative integer for leads."
+    },
+    {
+      "index": 1,
+      "input": {
+        "campaign": "",
+        "cost": 300,
+        "leads": "invalid"
+      },
+      "reason": "Campaign requires a non-empty string name, a non-negative number for cost, and a non-negative integer for leads."
+    }
+  ],
+  "timestamp": "2026-12-02T15:46:18.849Z"
+}
