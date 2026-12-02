@@ -1,0 +1,8 @@
+{
+    "name": "marketing-ai-agent",
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+      "demo": "node test/demo.js"
+    }
+  }
